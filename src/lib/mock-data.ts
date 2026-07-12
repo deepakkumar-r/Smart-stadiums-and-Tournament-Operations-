@@ -1,0 +1,90 @@
+import type { DashboardSnapshot } from '@/lib/dashboard-types';
+
+export const mockDashboard: DashboardSnapshot = {
+  hero: {
+    stadiumSummary: 'North Gate is the highest-pressure area on site. Movement is still controlled, but dwell time at the east concourse is climbing and the control room should act before the queue spills into the plaza.',
+    aiPrediction: 'Crowd pressure will cross the watch threshold in 12 minutes and reach critical within 18 minutes if ingress lanes remain unchanged.',
+    aiReasoning: 'Ingress velocity has slowed by 18%, steward coverage is concentrated in the wrong sector, and the latest snapshot shows a growing mismatch between arrivals and lane capacity.',
+    recommendedActions: ['Open one overflow lane at North Gate', 'Shift two marshals to the East Concourse', 'Push directional signage toward South Plaza'],
+    priority: 'High',
+    confidenceScore: 87,
+  },
+  statistics: [
+    { label: 'Total Visitors', value: 48120, suffix: '', status: 'Peak arrival wave', delta: '+4.8% from last interval', icon: 'users', variant: 'primary' },
+    { label: 'Crowd Density', value: 78, suffix: '%', status: 'High load', delta: 'Up 6% in 15 minutes', icon: 'density', variant: 'warning' },
+    { label: 'Active Volunteers', value: 148, suffix: '', status: 'Adequate coverage', delta: '12 assigned to gates', icon: 'volunteers', variant: 'success' },
+    { label: 'Medical Alerts', value: 3, suffix: '', status: 'Monitoring', delta: 'Minor first-aid requests', icon: 'medical', variant: 'warning' },
+    { label: 'Security Alerts', value: 5, suffix: '', status: 'Elevated', delta: 'North concourse escalation', icon: 'security', variant: 'danger' },
+    { label: 'Transport Status', value: 92, suffix: '%', status: 'On track', delta: 'Shuttles maintaining cadence', icon: 'transport', variant: 'success' },
+  ],
+  trends: [
+    { time: '14:00', crowdIndex: 64, throughput: 72 },
+    { time: '14:10', crowdIndex: 68, throughput: 69 },
+    { time: '14:20', crowdIndex: 72, throughput: 66 },
+    { time: '14:30', crowdIndex: 76, throughput: 63 },
+    { time: '14:40', crowdIndex: 78, throughput: 61 },
+    { time: '14:50', crowdIndex: 80, throughput: 59 },
+  ],
+  zones: [
+    { area: 'North Gate', occupancy: 91, status: 'critical', note: 'Queue spillover into approach lanes' },
+    { area: 'East Concourse', occupancy: 78, status: 'watch', note: 'Steady movement, slower than target' },
+    { area: 'Lower Bowl', occupancy: 56, status: 'safe', note: 'Stable seating distribution' },
+    { area: 'West Parking', occupancy: 84, status: 'watch', note: 'Shuttle demand is rising' },
+    { area: 'Media Entry', occupancy: 41, status: 'safe', note: 'Low operational friction' },
+    { area: 'South Plaza', occupancy: 69, status: 'safe', note: 'Controlled dwell time' },
+  ],
+  watchlist: [
+    {
+      zone: 'North Gate',
+      status: 'Escalate',
+      owner: 'Entry Lead',
+      eta: 'Immediate',
+      action: 'Open auxiliary lane and raise steward count',
+    },
+    {
+      zone: 'East Concourse',
+      status: 'Watch',
+      owner: 'Flow Supervisor',
+      eta: '8 min',
+      action: 'Convert to one-way movement until density clears',
+    },
+    {
+      zone: 'West Parking',
+      status: 'Normal',
+      owner: 'Transport Desk',
+      eta: '10 min',
+      action: 'Maintain shuttle cadence and keep watching arrivals',
+    },
+  ],
+  stadiumZones: [
+    { name: 'Gate A', crowdPercent: 32, status: 'green', x: 8, y: 34, width: 18, height: 12, note: 'Primary ingress lane' },
+    { name: 'Gate B', crowdPercent: 74, status: 'yellow', x: 8, y: 52, width: 18, height: 12, note: 'Queue pressure building' },
+    { name: 'Main Pitch', crowdPercent: 11, status: 'green', x: 33, y: 29, width: 34, height: 30, note: 'Clear field of play' },
+    { name: 'Gate C', crowdPercent: 86, status: 'red', x: 72, y: 34, width: 18, height: 12, note: 'Concourse spill risk' },
+    { name: 'Gate D', crowdPercent: 47, status: 'green', x: 72, y: 52, width: 18, height: 12, note: 'Stable departures' },
+    { name: 'Food Court', crowdPercent: 63, status: 'yellow', x: 33, y: 10, width: 34, height: 14, note: 'Dwell time elevated' },
+    { name: 'Medical Center', crowdPercent: 18, status: 'green', x: 74, y: 10, width: 14, height: 10, note: 'Low occupancy' },
+    { name: 'Parking', crowdPercent: 58, status: 'yellow', x: 8, y: 76, width: 30, height: 12, note: 'Transport demand rising' },
+    { name: 'VIP Area', crowdPercent: 21, status: 'green', x: 62, y: 76, width: 28, height: 12, note: 'Controlled access' },
+  ],
+  incidents: [
+    { time: '14:18', title: 'North Gate queue expansion', severity: 'High', status: 'Active' },
+    { time: '14:12', title: 'Shuttle bay delay cleared', severity: 'Medium', status: 'Resolved' },
+    { time: '13:58', title: 'VIP lane credential check', severity: 'Low', status: 'Monitoring' },
+  ],
+  volunteers: {
+    onDuty: 148,
+    deployed: 132,
+    standby: 16,
+    nextShift: '15:30',
+  },
+  weather: {
+    condition: 'Clear skies',
+    temperature: '31°C',
+    humidity: '46%',
+    wind: '12 km/h NE',
+    advisory: 'Heat load is manageable, but hydration support should remain visible in public routes.',
+  },
+  aiContext:
+    'Venue organizers need the next best operational action for a stadium with rising gate pressure, moderate concourse congestion, and stable lower bowl seating. Focus only on crowd management and operations.',
+};
