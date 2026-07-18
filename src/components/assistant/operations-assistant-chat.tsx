@@ -221,7 +221,7 @@ export function OperationsAssistantChat({ dashboard }: OperationsAssistantChatPr
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">AI Operations Assistant</p>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">Chat with StadiumPilot AI about crowd movement, staffing, transport, safety, and response planning.</p>
           </div>
-          <Button variant="outline" onClick={clearConversation} disabled={loading} className="shrink-0">
+          <Button variant="outline" onClick={clearConversation} disabled={loading} className="shrink-0" aria-label="Clear conversation history">
             <Trash2 className="mr-2 h-4 w-4" />
             Clear conversation
           </Button>
@@ -229,7 +229,7 @@ export function OperationsAssistantChat({ dashboard }: OperationsAssistantChatPr
 
         <div ref={scrollContainerRef} className="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
           {!preferences.aiAssistantEnabled ? (
-            <div className="rounded-[1.4rem] border border-primary/20 bg-primary/10 px-4 py-4 text-sm leading-6 text-foreground">
+            <div className="rounded-[1.4rem] border border-primary/20 bg-primary/10 px-4 py-4 text-sm leading-6 text-foreground" role="status" aria-live="polite">
               The AI Operations Assistant is currently disabled in Settings. Re-enable it to resume live guidance.
             </div>
           ) : null}
@@ -293,7 +293,7 @@ export function OperationsAssistantChat({ dashboard }: OperationsAssistantChatPr
 
         <div className="border-t border-border/70 px-5 py-4 sm:px-6">
           {error ? (
-            <div className="mb-4 rounded-2xl border border-[#FF9F43]/20 bg-[#FF9F43]/10 px-4 py-3 text-sm leading-6 text-[#ffd3a2]">
+            <div className="mb-4 rounded-2xl border border-[#FF9F43]/20 bg-[#FF9F43]/10 px-4 py-3 text-sm leading-6 text-[#ffd3a2]" role="alert" aria-live="assertive">
               {error}
             </div>
           ) : null}
@@ -307,7 +307,7 @@ export function OperationsAssistantChat({ dashboard }: OperationsAssistantChatPr
                   type="button"
                   onClick={() => void sendMessage(prompt)}
                   disabled={loading}
-                  className="shrink-0 rounded-2xl border border-border/70 bg-card/80 px-4 py-2.5 text-left text-xs leading-5 text-foreground/80 transition hover:border-primary/20 hover:bg-muted/60 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="shrink-0 rounded-2xl border border-border/70 bg-card/80 px-4 py-2.5 text-left text-xs leading-5 text-foreground/80 transition hover:border-primary/20 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {prompt}
                 </button>
@@ -320,6 +320,7 @@ export function OperationsAssistantChat({ dashboard }: OperationsAssistantChatPr
               value={inputValue}
               onChange={(event) => setInputValue(event.target.value)}
               placeholder="Ask about gates, crowd pressure, volunteer allocation, safety risks, or response planning..."
+              aria-label="Ask StadiumPilot AI about current stadium operations"
               className="min-h-27.5 border-border/70 bg-card/80 text-foreground placeholder:text-muted-foreground"
               disabled={loading}
             />

@@ -127,7 +127,16 @@ export function StadiumMap({ zones, dashboard }: StadiumMapProps) {
                   onMouseEnter={() => setHoveredZone(zone)}
                   onFocus={() => setHoveredZone(zone)}
                   onClick={() => setSelectedZone(zone)}
-                  className="cursor-pointer"
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`Inspect ${zone.name} zone`}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setSelectedZone(zone);
+                    }
+                  }}
+                  className="cursor-pointer focus:outline-none"
                 >
                   <rect
                     x={zone.x}
@@ -163,7 +172,7 @@ export function StadiumMap({ zones, dashboard }: StadiumMapProps) {
                     onMouseEnter={() => setHoveredZone(zone)}
                     onFocus={() => setHoveredZone(zone)}
                     onClick={() => setSelectedZone(zone)}
-                    className="flex w-full items-center justify-between rounded-2xl border border-border/70 bg-muted/40 px-3 py-3 text-left transition hover:border-primary/20 hover:bg-muted/60"
+                    className="flex w-full items-center justify-between rounded-2xl border border-border/70 bg-muted/40 px-3 py-3 text-left transition hover:border-primary/20 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     <div>
                       <p className="text-sm font-medium text-foreground">{zone.name}</p>

@@ -146,7 +146,7 @@ export function OperationsReportViewer({ dashboard }: OperationsReportViewerProp
               description={`Generated ${formatGeneratedAt(report.generatedAt)} from the current dashboard snapshot.`}
             />
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" aria-label="Report actions">
             <Button variant="outline" onClick={() => void generateReport()} disabled={loading} aria-label="Generate report">
               {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
               Generate Report
@@ -177,7 +177,7 @@ export function OperationsReportViewer({ dashboard }: OperationsReportViewerProp
         </div>
       ) : null}
 
-      <div id="operations-report-content" className="grid gap-4 md:grid-cols-2">
+      <div id="operations-report-content" className="grid gap-4 md:grid-cols-2" role="region" aria-label="Operations report content">
         {reportSections.map((section, index) => {
           const value = report[section.key];
 

@@ -11,11 +11,13 @@ test.describe('Navigation', () => {
     await page.goto('/');
     await expect(page).toHaveURL('/');
     await expect(page.getByRole('heading', { name: 'Stadium Operations Command Center' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('aria-current', 'page');
 
     // Navigate to AI Operations Assistant
     await page.getByRole('link', { name: 'AI Operations Assistant' }).click();
     await expect(page).toHaveURL(/operations-assistant/);
     await expect(page.getByRole('heading', { name: 'Stadium Command Assistant' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'AI Operations Assistant' })).toHaveAttribute('aria-current', 'page');
 
     // Navigate to Reports
     await page.getByRole('link', { name: 'Reports' }).click();

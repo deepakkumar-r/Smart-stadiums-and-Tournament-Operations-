@@ -27,14 +27,16 @@ const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.C
       <DialogOverlay />
       <DialogPrimitive.Content
         ref={ref}
+        role="dialog"
+        aria-modal="true"
         className={cn(
-          'fixed left-1/2 top-1/2 z-50 grid w-[min(92vw,640px)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-[1.8rem] border border-border/70 bg-card p-6 text-foreground shadow-[0_32px_120px_rgba(2,8,23,0.3)] outline-none',
+          'fixed left-1/2 top-1/2 z-50 grid w-[min(92vw,640px)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-[1.8rem] border border-border/70 bg-card p-6 text-foreground shadow-[0_32px_120px_rgba(2,8,23,0.3)] outline-none focus-visible:outline-none',
           className,
         )}
         {...props}
       >
         {children}
-        <DialogClose className="absolute right-4 top-4 rounded-full border border-border/70 bg-background/70 p-2 text-muted-foreground transition hover:bg-muted/70 hover:text-foreground">
+        <DialogClose className="absolute right-4 top-4 rounded-full border border-border/70 bg-background/70 p-2 text-muted-foreground transition hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
           <X className="h-4 w-4" />
           <span className="sr-only">Close</span>
         </DialogClose>

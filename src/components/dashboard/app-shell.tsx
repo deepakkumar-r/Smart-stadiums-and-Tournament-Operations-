@@ -43,11 +43,11 @@ const navItems: Array<{
   icon: typeof LayoutDashboard;
   disabled?: boolean;
 }> = [
-  { label: 'Dashboard', href: '/', icon: LayoutDashboard },
-  { label: 'AI Operations Assistant', href: '/operations-assistant', icon: MessageSquareText },
-  { label: 'Reports', href: '/reports', icon: CalendarDays },
-  { label: 'Settings', href: '/settings', icon: Settings },
-];
+    { label: 'Dashboard', href: '/', icon: LayoutDashboard },
+    { label: 'AI Operations Assistant', href: '/operations-assistant', icon: MessageSquareText },
+    { label: 'Reports', href: '/reports', icon: CalendarDays },
+    { label: 'Settings', href: '/settings', icon: Settings },
+  ];
 
 type NotificationCategory = 'Crowd' | 'Security' | 'Medical' | 'Transport' | 'Weather' | 'AI';
 
@@ -297,7 +297,7 @@ export function AppShell({ dashboard, children }: AppShellProps) {
             }
 
             return (
-              <Link key={item.label} href={item.href} className={className}>
+              <Link key={item.label} href={item.href} className={className} aria-current={active ? 'page' : undefined}>
                 <item.icon className="h-4 w-4 shrink-0" />
                 {!collapsed ? <span>{item.label}</span> : null}
               </Link>
@@ -352,17 +352,17 @@ export function AppShell({ dashboard, children }: AppShellProps) {
                   {unreadCount > 0 ? <span className="absolute right-1.5 top-1.5 min-w-5 rounded-full bg-[#EA5455] px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white">{unreadCount > 9 ? '9+' : unreadCount}</span> : null}
                 </button>
                 {notificationsOpen ? (
-                  <motion.div initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="absolute right-0 top-[calc(100%+0.75rem)] z-30 w-[360px] max-w-[calc(100vw-2rem)] rounded-[1.5rem] border border-border/70 bg-[color:var(--surface-elevated)]/95 p-4 shadow-[0_24px_90px_rgba(2,8,23,0.24)] backdrop-blur-xl">
+                  <motion.div initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} role="dialog" aria-label="Operations alerts" aria-modal="false" className="absolute right-0 top-[calc(100%+0.75rem)] z-30 w-[360px] max-w-[calc(100vw-2rem)] rounded-[1.5rem] border border-border/70 bg-[color:var(--surface-elevated)]/95 p-4 shadow-[0_24px_90px_rgba(2,8,23,0.24)] backdrop-blur-xl">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">Operations alerts</p>
                         <p className="mt-1 text-sm text-foreground">{unreadCount} unread</p>
                       </div>
                       <div className="flex items-center gap-2">
-                        <button type="button" onClick={markAllRead} className="rounded-full border border-border/70 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/20 hover:text-foreground">
+                        <button type="button" onClick={markAllRead} className="rounded-full border border-border/70 px-3 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/20 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                           Mark all read
                         </button>
-                        <button type="button" onClick={clearAll} className="rounded-full border border-destructive/25 px-3 py-1.5 text-xs font-medium text-[#ff9da2] transition hover:bg-destructive/10">
+                        <button type="button" onClick={clearAll} className="rounded-full border border-destructive/25 px-3 py-1.5 text-xs font-medium text-[#ff9da2] transition hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                           Clear all
                         </button>
                       </div>
@@ -407,11 +407,11 @@ export function AppShell({ dashboard, children }: AppShellProps) {
                               </div>
                             </div>
                             <div className="mt-3 flex items-center justify-between gap-2">
-                              <button type="button" onClick={() => markOneRead(item.id)} className="flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/20 hover:text-foreground">
+                              <button type="button" onClick={() => markOneRead(item.id)} className="flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition hover:border-primary/20 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                                 <CheckCheck className="h-3.5 w-3.5" />
                                 {item.unread ? 'Mark read' : 'Read'}
                               </button>
-                              <button type="button" onClick={() => markOneRead(item.id)} className="rounded-full p-1.5 text-muted-foreground transition hover:bg-muted/70 hover:text-foreground" aria-label="Dismiss notification">
+                              <button type="button" onClick={() => markOneRead(item.id)} className="rounded-full p-1.5 text-muted-foreground transition hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="Dismiss notification">
                                 <X className="h-3.5 w-3.5" />
                               </button>
                             </div>
